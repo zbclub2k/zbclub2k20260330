@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ren Choi mi young - Freelance Video Creator</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;600;800&family=Noto+Sans+KR:wght@300;500;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'main-bg': '#0c0c0c',
+            'sub-bg': '#141414',
+            'light-bg': '#f5f0e8',
+            'text-dark': '#ede8df',
+            'text-light': '#1a1a1a',
+            'text-sub': '#6b6560',
+            'point': '#e07a30',
+            'point-sub': '#c9973a',
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans KR', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Custom CSS -->
+  <style>
+    body {
+      overflow-x: hidden;
+      background-color: #0c0c0c;
+      color: #ede8df;
+    }
+    ::selection {
+      background-color: #e07a30;
+      color: white;
+    }
+    
+    /* Hide scrollbar for Works section */
+    .hide-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .hide-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Fade-in Animation Classes */
+    .fade-in-section {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+      will-change: opacity, transform;
+    }
+    .fade-in-section.is-visible {
+      opacity: 1;
+      transform: none;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased">
+
+  <!-- Navigation -->
+  <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-transparent py-6">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
+      <a href="#hero" class="nav-link text-[0.9rem] font-bold tracking-normal cursor-pointer">
+        REN CHOI MI YOUNG
+      </a>
+      
+      <!-- Desktop Menu -->
+      <div class="hidden md:flex space-x-8 text-sm font-medium">
+        <a href="#works" class="nav-link hover:text-point transition-colors">Works</a>
+        <a href="#about" class="nav-link hover:text-point transition-colors">About</a>
+        <a href="#skills" class="nav-link hover:text-point transition-colors">Skills</a>
+        <a href="#contact" class="nav-link hover:text-point transition-colors">Contact</a>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="menu-btn" class="md:hidden text-text-dark">
+        <svg id="menu-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        <svg id="close-icon" class="hidden" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="absolute top-full left-0 w-full bg-[#0c0c0c] border-t border-white/10 py-4 hidden flex-col items-center space-y-4 md:hidden">
+      <a href="#works" class="nav-link text-lg hover:text-point transition-colors">Works</a>
+      <a href="#about" class="nav-link text-lg hover:text-point transition-colors">About</a>
+      <a href="#skills" class="nav-link text-lg hover:text-point transition-colors">Skills</a>
+      <a href="#contact" class="nav-link text-lg hover:text-point transition-colors">Contact</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section id="hero" class="relative h-screen flex items-center px-6 md:px-12 overflow-hidden">
+    <svg id="hero-svg" class="absolute inset-0 w-full h-full pointer-events-none z-0"></svg>
+    <div class="relative z-10 max-w-7xl mx-auto w-full">
+      <div class="fade-in-section" data-delay="0">
+        <p class="text-sm md:text-base text-text-sub mb-6 font-medium">Freelance Video Creator — Based in Seoul</p>
+      </div>
+      
+      <h1 class="font-extrabold leading-[0.9] tracking-tight mb-8">
+        <span class="fade-in-section block text-point text-[clamp(4rem,12vw,10rem)]" data-delay="200">Ren</span>
+        <span class="fade-in-section block text-[clamp(4rem,12vw,10rem)]" data-delay="400">Choi mi young</span>
+      </h1>
+      
+      <div class="fade-in-section" data-delay="600">
+        <p class="text-lg md:text-2xl text-text-dark/80 mb-12 font-light">영상으로 브랜드를 움직입니다</p>
+      </div>
+      
+      <div class="fade-in-section" data-delay="800">
+        <a href="#works" class="nav-link group inline-flex items-center px-8 py-4 border border-text-dark/30 hover:border-point hover:text-point transition-all duration-300 rounded-full text-sm uppercase tracking-wider">
+          Works 보기 
+          <span class="ml-2 group-hover:translate-x-1 transition-transform">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Works Section -->
+  <section id="works" class="py-32 bg-sub-bg">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 mb-16">
+      <h2 class="fade-in-section text-4xl md:text-5xl font-bold">Works</h2>
+    </div>
+    
+    <div id="works-scroll" class="flex overflow-x-auto hide-scrollbar px-6 md:px-12 pb-12 cursor-grab gap-8 md:gap-16">
+      
+      <!-- Work 1 -->
+      <div class="flex-none w-[85vw] md:w-[60vw] lg:w-[50vw] group relative">
+        <div class="fade-in-section" data-delay="0">
+          <div class="aspect-[2.35/1] bg-black overflow-hidden relative rounded-sm transition-all duration-500 group-hover:shadow-[0_0_30px_rgba(224,122,48,0.15)]">
+            <img src="https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?q=80&w=2071&auto=format&fit=crop" alt="Brand Story" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" referrerpolicy="no-referrer" />
+            <div class="absolute inset-y-0 left-2 flex flex-col justify-between py-4 opacity-30">
+              <svg width="8" height="12" viewBox="0 0 8 12" fill="none"><rect width="8" height="12" rx="2" fill="white"/></svg>
+              <svg width="8" height="12" viewBox="0 0 8 12" fill="none"><rect width="8" height="12" rx="2" fill="white"/></svg>
+              <svg width="8" height="12" viewBox="0 0 8 12" fill="none"><rect width="8" height="12" rx="2" fill="white"/></svg>
+              <svg width="8" height="12" viewBox="0 0 8 12" fill="none"><rect width="8" height="12" rx="2" fill="white"/></svg>
+              <svg width="8" height="12" viewBox="0 0 8 12" fill="none"><rect width="8" height="12" rx="2" fill="white"/></svg>
+              <svg width="8" height="12" viewBox="0 0 8 12" fill="none"><rect width="8" height="12" rx="2" fill="white"/></svg>
+            </div>
+            <div class="absolute inset-y-0 right-2 flex flex-col justify-between py-4 opacity-30">
+              <svg width="8" height="12" viewBox="0 0 8 12" fill="none"><rect width="8" height="12" rx="2" fill="white"/></svg>
+              <svg width="8" height="12" viewBox="0 0 8 12" fill="none"><rect width="8" height="12" rx="2" fill="white"/></svg>
+              <svg width="8" height="12" viewBox="0 0 8 12" fill="none"><rect width="8" height="12" rx="2" fill="white"/></svg>
+              <svg width="8" height="12" viewBox="0 0 8 12" fill="none"><rect width="8" height="12" rx="2" fill="white"/></svg>
+              <svg width="8" height="12" viewBox="0 0 8 12" fill="none"><rect width="8" height="12" rx="2" fill="white"/></svg>
+              <svg width="8" height="12" viewBox="0 0 8 12" fill="none"><rect width="8" height="12" rx="2" fill="white"/></svg>
+            </div>
+          </div>
+          <div class="mt-6 flex justify-between items-end">
+            <div>
+              <h3 class="text-2xl font-bold mb-1 group-hover:text-point transition-colors">Brand Story</h3>
+              <p class="text-text-sub text-sm">Corporate Film</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Work 2 -->
+      <div class="flex-none w-[85vw] md:w-[60vw] lg:w-[50vw] group relative">
+        <div class="fade-in-section" data-delay="100">
+          <div class="aspect-[2.35/1] bg-black overflow-hidden relative rounded-sm transition-all duration-500 group-hover:shadow-[0_0_30px_rgba(224,122,48,0.15)]">
+            <img src="https://images.unsplash.com/photo-1601506521937-0121a7fc2a6b?q=80&w=2071&auto=format&fit=crop" alt="Product Launch" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" referrerpolicy="no-referrer" />
+            <div class="absolute inset-y-0 left-2 flex flex-col justify-between py-4 opacity-30">
+              <svg width="8" height="12" viewBox="0 0 8 12" fill="none"><rect width="8" height="12" rx="2" fill="white"/></svg>
+              <svg width="8" height="12" viewBox="0 0 8 12" fill="none"><rect width="8" height="12" rx="2" fill="white"/></svg>
+              <svg width="8" height="12" viewBox="0 0 8 12" fill="none"><rect width="8" height="12" rx="2" fill="white"/></svg>
+              <svg width="8" height="12" viewBox="0 0 8 12" fill="none"><rect width="8" height="12" rx="2" fill="white"/></svg>
+              <svg width="8" height="12" viewBox="0 0 8 12" fill="none"><rect width="8" height="12" rx="2" fill="white"/></svg>
+              <svg width="8" height="12" viewBox="0 0 8 12" fill="none"><rect width="8" height="12" rx="2" fill="white"/></svg>
+            </div>
+            <div class="absolute inset-y-0 right-2 flex flex-col justify-between py-4 opacity-30">
+              <svg width="8" height="12" viewBox="0 0 8 12" fill="none"><rect width="8" height="12" rx="2" fill="white"/></svg>
+              <svg width="8" height="12" viewBox="0 0 8 12" fill="none"><rect width="8" height="12" rx="2" fill="white"/></svg>
+              <svg width="8" height="12" viewBox="0 0 8 12" fill="none"><rect width="8" height="12" rx="2" fill="white"/></svg>
+              <svg width="8" height="12" viewBox="0 0 8 12" fill="none"><rect width="8" height="12" rx="2" fill="white"/></svg>
+              <svg width="8" height="12" viewBox="0 0 8 12" fill="none"><rect width="8" height="12" rx="2" fill="white"/></svg>
+              <svg width="8" height="12" viewBox="0 0 8 12" fill="none"><rect width="8" height="12" rx="2" fill="white"/></svg>
+            </div>
+          </div>
+          <div class="mt-6 flex justify-between items-end">
+            <div>
+              <h3 class="text-2xl font-bold mb-1 group-hover:text-point transition-colors">Product Launch</h3>
+              <p class="text-text-sub text-sm">Commercial</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Work 3 -->
+      <div class="flex-none w-[85vw] md:w-[60vw] lg:w-[50vw] group relative">
+        <div class="fade-in-section" data-delay="200">
+          <div class="aspect-[2.35/1] bg-black overflow-hidden relative rounded-sm transition-all duration-500 group-hover:shadow-[0_0_30px_rgba(224,122,48,0.15)]">
+            <img src="https://images.unsplash.com/photo-1598899134739-24c46f58b8c0?q=80&w=2056&auto=format&fit=crop" alt="Music Video" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" referrerpolicy="no-referrer" />
+            <div class="absolute inset-y-0 left-2 flex flex-col justify-between py-4 opacity-30">
+              <svg width="8" height="12" viewBox="0 0 8 12" fill="none"><rect width="8" height="12" rx="2" fill="white"/></svg>
+              <svg width="8" height="12" viewBox="0 0 8 12" fill="none"><rect width="8" height="12" rx="2" fill="white"/></svg>
+              <svg width="8" height="12" viewBox="0 0 8 12" fill="none"><rect width="8" height="12" rx="2" fill="white"/></svg>
+              <svg width="8" height="12" viewBox="0 0 8 12" fill="none"><rect width="8" height="12" rx="2" fill="white"/></svg>
+              <svg width="8" height="12" viewBox="0 0 8 12" fill="none"><rect width="8" height="12" rx="2" fill="white"/></svg>
+              <svg width="8" height="12" viewBox="0 0 8 12" fill="none"><rect width="8" height="12" rx="2" fill="white"/></svg>
+            </div>
+            <div class="absolute inset-y-0 right-2 flex flex-col justify-between py-4 opacity-30">
+              <svg width="8" height="12" viewBox="0 0 8 12" fill="none"><rect width="8" height="12" rx="2" fill="white"/></svg>
+              <svg width="8" height="12" viewBox="0 0 8 12" fill="none"><rect width="8" height="12" rx="2" fill="white"/></svg>
+              <svg width="8" height="12" viewBox="0 0 8 12" fill="none"><rect width="8" height="12" rx="2" fill="white"/></svg>
+              <svg width="8" height="12" viewBox="0 0 8 12" fill="none"><rect width="8" height="12" rx="2" fill="white"/></svg>
+              <svg width="8" height="12" viewBox="0 0 8 12" fill="none"><rect width="8" height="12" rx="2" fill="white"/></svg>
+              <svg width="8" height="12" viewBox="0 0 8 12" fill="none"><rect width="8" height="12" rx="2" fill="white"/></svg>
+            </div>
+          </div>
+          <div class="mt-6 flex justify-between items-end">
+            <div>
+              <h3 class="text-2xl font-bold mb-1 group-hover:text-point transition-colors">Music Video</h3>
+              <p class="text-text-sub text-sm">Music Video</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-32 bg-light-bg text-text-light relative overflow-hidden">
+    <div class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/4 select-none pointer-events-none">
+      <span class="text-[15rem] md:text-[25rem] font-black opacity-5 leading-none">R</span>
+    </div>
+    
+    <div class="max-w-7xl mx-auto px-6 md:px-12 relative z-10 flex flex-col md:flex-row justify-end">
+      <div class="md:w-1/2">
+        <div class="fade-in-section">
+          <span class="text-point font-bold tracking-widest text-sm uppercase mb-6 block">About</span>
+          <h2 class="text-3xl md:text-5xl font-bold mb-8 leading-tight">
+            브랜드를 움직이는<br />영상 제작자
+          </h2>
+          <p class="text-lg text-text-light/80 mb-12 leading-relaxed font-medium">
+            기업 홍보 영상, 광고, 뮤직비디오를 중심으로 활동하는 영상 디렉터입니다.<br class="hidden md:block" />
+            기획부터 촬영, 편집, 컬러 그레이딩까지 전 과정을 일관된 퀄리티로 제공합니다.
+          </p>
+          
+          <div class="space-y-6 border-t border-black/10 pt-8">
+            <div class="flex items-baseline">
+              <span class="font-mono font-bold w-20 text-point">2018</span>
+              <span class="text-text-light/80 font-medium">— 영상 작업 시작</span>
+            </div>
+            <div class="flex items-baseline">
+              <span class="font-mono font-bold w-20 text-point">2021</span>
+              <span class="text-text-light/80 font-medium">— 프리랜서 전향</span>
+            </div>
+            <div class="flex items-baseline">
+              <span class="font-mono font-bold w-20 text-point">2024</span>
+              <span class="text-text-light/80 font-medium">— 연간 50편 이상 제작</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="py-32 bg-sub-bg">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+      <h2 class="fade-in-section text-4xl md:text-5xl font-bold mb-16 text-center md:text-left">Skills</h2>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <!-- Skill 1 -->
+        <div class="fade-in-section" data-delay="0">
+          <div class="group p-8 border border-white/5 rounded-2xl bg-[#0c0c0c] hover:border-point/30 transition-all duration-300 hover:shadow-[0_10px_30px_rgba(224,122,48,0.1)]">
+            <div class="text-point mb-6 group-hover:scale-110 transition-transform duration-300 origin-left">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>
+            </div>
+            <h3 class="text-xl font-bold mb-1">영상 편집</h3>
+            <p class="text-text-sub text-sm mb-4">Video Editing</p>
+            <p class="text-sm text-text-dark/70">Premiere Pro · DaVinci Resolve</p>
+          </div>
+        </div>
+
+        <!-- Skill 2 -->
+        <div class="fade-in-section" data-delay="100">
+          <div class="group p-8 border border-white/5 rounded-2xl bg-[#0c0c0c] hover:border-point/30 transition-all duration-300 hover:shadow-[0_10px_30px_rgba(224,122,48,0.1)]">
+            <div class="text-point mb-6 group-hover:scale-110 transition-transform duration-300 origin-left">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+            </div>
+            <h3 class="text-xl font-bold mb-1">모션 그래픽</h3>
+            <p class="text-text-sub text-sm mb-4">Motion Graphics</p>
+            <p class="text-sm text-text-dark/70">After Effects · Fusion</p>
+          </div>
+        </div>
+
+        <!-- Skill 3 -->
+        <div class="fade-in-section" data-delay="200">
+          <div class="group p-8 border border-white/5 rounded-2xl bg-[#0c0c0c] hover:border-point/30 transition-all duration-300 hover:shadow-[0_10px_30px_rgba(224,122,48,0.1)]">
+            <div class="text-point mb-6 group-hover:scale-110 transition-transform duration-300 origin-left">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path><circle cx="12" cy="13" r="3"></circle></svg>
+            </div>
+            <h3 class="text-xl font-bold mb-1">촬영</h3>
+            <p class="text-text-sub text-sm mb-4">Cinematography</p>
+            <p class="text-sm text-text-dark/70">Sony FX3 · Blackmagic</p>
+          </div>
+        </div>
+
+        <!-- Skill 4 -->
+        <div class="fade-in-section" data-delay="300">
+          <div class="group p-8 border border-white/5 rounded-2xl bg-[#0c0c0c] hover:border-point/30 transition-all duration-300 hover:shadow-[0_10px_30px_rgba(224,122,48,0.1)]">
+            <div class="text-point mb-6 group-hover:scale-110 transition-transform duration-300 origin-left">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+            </div>
+            <h3 class="text-xl font-bold mb-1">컬러 그레이딩</h3>
+            <p class="text-text-sub text-sm mb-4">Color Grading</p>
+            <p class="text-sm text-text-dark/70">DaVinci Resolve</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-32 md:py-48 bg-main-bg text-center px-6">
+    <div class="fade-in-section">
+      <h2 class="font-extrabold leading-[0.9] tracking-tight mb-8">
+        <span class="block text-[clamp(3rem,8vw,7rem)]">Let’s Work</span>
+        <span class="block text-[clamp(3rem,8vw,7rem)] text-point">Together</span>
+      </h2>
+      
+      <p class="text-text-sub text-lg mb-12">프로젝트 문의는 언제든지 환영합니다</p>
+      
+      <a href="mailto:hello@choimiyoung.com" class="inline-block text-2xl md:text-4xl font-bold text-point relative group pb-2 mb-16">
+        hello@choimiyoung.com
+        <span class="absolute bottom-0 left-0 w-0 h-[2px] bg-point transition-all duration-300 group-hover:w-full"></span>
+      </a>
+      
+      <div class="flex justify-center space-x-8">
+        <a href="#" class="text-point hover:text-point-sub transition-colors" aria-label="X">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"/></svg>
+        </a>
+        <a href="#" class="text-point hover:text-point-sub transition-colors" aria-label="Instagram">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+        </a>
+        <a href="#" class="text-point hover:text-point-sub transition-colors" aria-label="YouTube">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.17c.22-1.8 1.64-3.23 3.44-3.45C8.84 3.5 12 3.5 12 3.5s3.16 0 6.06.22c1.8.22 3.22 1.65 3.44 3.45.22 2.83.22 4.83.22 4.83s0 2-.22 4.83c-.22 1.8-1.64 3.23-3.44 3.45-2.9.22-6.06.22-6.06.22s-3.16 0-6.06-.22c-1.8-.22-3.22-1.65-3.44-3.45C2.28 14 2.28 12 2.28 12s0-2 .22-4.83z"/><path d="m9 15 5-3-5-3z"/></svg>
+        </a>
+        <a href="#" class="text-point hover:text-point-sub transition-colors" aria-label="Vimeo">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 8-6 4 6 4V8Z"/><rect width="14" height="12" x="2" y="6" rx="2" ry="2"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-[#0a0a0a] relative">
+    <div class="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-point to-transparent opacity-50"></div>
+    <div class="max-w-7xl mx-auto px-6 py-8 text-center text-text-sub text-sm">
+      © 2026 Ren Choi mi young
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Mobile Menu Toggle
+      const menuBtn = document.getElementById('menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const menuIcon = document.getElementById('menu-icon');
+      const closeIcon = document.getElementById('close-icon');
+
+      menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+        mobileMenu.classList.toggle('flex');
+        menuIcon.classList.toggle('hidden');
+        closeIcon.classList.toggle('hidden');
+      });
+
+      // 2. Smooth Scroll & Close Mobile Menu
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          const targetId = link.getAttribute('href').substring(1);
+          const targetSection = document.getElementById(targetId);
+          if (targetSection) {
+            targetSection.scrollIntoView({ behavior: 'smooth' });
+          }
+          // Close mobile menu if open
+          if (!mobileMenu.classList.contains('hidden')) {
+            mobileMenu.classList.add('hidden');
+            mobileMenu.classList.remove('flex');
+            menuIcon.classList.remove('hidden');
+            closeIcon.classList.add('hidden');
+          }
+        });
+      });
+
+      // 3. Navbar Scroll Effect
+      const nav = document.getElementById('navbar');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 50) {
+          nav.classList.add('bg-[#0c0c0c]/90', 'backdrop-blur-md', 'py-4');
+          nav.classList.remove('bg-transparent', 'py-6');
+        } else {
+          nav.classList.add('bg-transparent', 'py-6');
+          nav.classList.remove('bg-[#0c0c0c]/90', 'backdrop-blur-md', 'py-4');
+        }
+      });
+
+      // 4. Fade-in Intersection Observer
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const delay = entry.target.getAttribute('data-delay') || 0;
+            setTimeout(() => {
+              entry.target.classList.add('is-visible');
+            }, delay);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('.fade-in-section').forEach(el => {
+        observer.observe(el);
+      });
+
+      // 5. Works Horizontal Scroll (Drag & Wheel)
+      const slider = document.getElementById('works-scroll');
+      let isDown = false;
+      let startX;
+      let scrollLeft;
+
+      slider.addEventListener('mousedown', (e) => {
+        isDown = true;
+        slider.classList.add('cursor-grabbing');
+        startX = e.pageX - slider.offsetLeft;
+        scrollLeft = slider.scrollLeft;
+      });
+      slider.addEventListener('mouseleave', () => {
+        isDown = false;
+        slider.classList.remove('cursor-grabbing');
+      });
+      slider.addEventListener('mouseup', () => {
+        isDown = false;
+        slider.classList.remove('cursor-grabbing');
+      });
+      slider.addEventListener('mousemove', (e) => {
+        if (!isDown) return;
+        e.preventDefault();
+        const x = e.pageX - slider.offsetLeft;
+        const walk = (x - startX) * 2;
+        slider.scrollLeft = scrollLeft - walk;
+      });
+      slider.addEventListener('wheel', (e) => {
+        if (e.deltaY !== 0) {
+          e.preventDefault();
+          slider.scrollLeft += e.deltaY;
+        }
+      }, { passive: false });
+
+      // 6. Hero SVG Animation (Particles)
+      const svg = document.getElementById('hero-svg');
+      const particles = [];
+      const numParticles = 25;
+      const colors = ['#e07a30', '#c9973a'];
+      const linesGroup = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      svg.appendChild(linesGroup);
+
+      for (let i = 0; i < numParticles; i++) {
+        const r = Math.random() * 1.5 + 1;
+        const x = Math.random() * window.innerWidth;
+        const y = Math.random() * window.innerHeight;
+        const vx = (Math.random() - 0.5) * 0.5;
+        const vy = (Math.random() - 0.5) * 0.5;
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        
+        const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        circle.setAttribute('cx', x);
+        circle.setAttribute('cy', y);
+        circle.setAttribute('r', r);
+        circle.setAttribute('fill', color);
+        circle.setAttribute('opacity', Math.random() * 0.2 + 0.3);
+        
+        svg.appendChild(circle);
+        particles.push({ x, y, vx, vy, r, color, element: circle });
+      }
+
+      let mouseX = -1000;
+      let mouseY = -1000;
+
+      window.addEventListener('mousemove', (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+      });
+
+      function animate() {
+        // Clear old lines
+        while (linesGroup.firstChild) {
+          linesGroup.removeChild(linesGroup.firstChild);
+        }
+
+        for (let i = 0; i < numParticles; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+
+          // Bounce off walls
+          if (p.x < 0 || p.x > window.innerWidth) p.vx *= -1;
+          if (p.y < 0 || p.y > window.innerHeight) p.vy *= -1;
+
+          // Mouse interaction
+          const dx = mouseX - p.x;
+          const dy = mouseY - p.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 150) {
+            p.x -= dx * 0.01;
+            p.y -= dy * 0.01;
+          }
+
+          p.element.setAttribute('cx', p.x);
+          p.element.setAttribute('cy', p.y);
+
+          // Connect lines
+          for (let j = i + 1; j < numParticles; j++) {
+            const p2 = particles[j];
+            const dx2 = p.x - p2.x;
+            const dy2 = p.y - p2.y;
+            const dist2 = Math.sqrt(dx2 * dx2 + dy2 * dy2);
+
+            if (dist2 < 150) {
+              const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+              line.setAttribute('x1', p.x);
+              line.setAttribute('y1', p.y);
+              line.setAttribute('x2', p2.x);
+              line.setAttribute('y2', p2.y);
+              line.setAttribute('stroke', p.color);
+              line.setAttribute('stroke-width', '0.5');
+              line.setAttribute('opacity', 1 - dist2 / 150);
+              linesGroup.appendChild(line);
+            }
+          }
+        }
+        requestAnimationFrame(animate);
+      }
+      
+      animate();
+    });
+  </script>
+</body>
+</html>
+
